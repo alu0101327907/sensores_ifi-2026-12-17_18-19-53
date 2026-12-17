@@ -13,10 +13,7 @@ La APK incluye las dos escenas y un botón para pasar de una a otra.
 
 ## Personaje
 
-Se usa [Female Warrior Assassin](https://assetstore.unity.com/packages/3d/characters/female-warrior-assassin-184801). El paquete **no está en el repositorio**, porque la licencia de la Asset Store no permite publicarlo. Para abrir el proyecto:
-
-1. Importar el paquete desde *Package Manager > My Assets* (queda en `Assets/RFA`).
-2. Ejecutar **Practica > 1. Crear escenas y configurar proyecto**, que además activa el bucle en las animaciones de carrera e Idle.
+Se usa [Female Warrior Assassin](https://assetstore.unity.com/packages/3d/characters/female-warrior-assassin-184801), incluido en `Assets/RFA`. Los archivos grandes van con Git LFS: antes de clonar hay que tenerlo instalado.
 
 El Animator (`Assets/Animation/Personaje.controller`) usa un Blend Tree 2D con `MoveX` y `MoveZ` para Idle y las carreras, y los triggers `Attack`, `Jump`, `Death` y `Revive`. Además de las animaciones de la tabla del enunciado, usa las dos diagonales hacia atrás del paquete.
 
