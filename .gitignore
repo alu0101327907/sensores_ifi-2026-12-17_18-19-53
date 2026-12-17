@@ -112,3 +112,7 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Personaje de la Asset Store: su licencia no permite redistribuirlo en un repositorio publico
+/Assets/RFA/
+/Assets/RFA.meta

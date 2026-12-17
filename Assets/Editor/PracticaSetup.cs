@@ -54,18 +54,26 @@ public static class PracticaSetup
 
         var player = new GameObject("Personaje");
         var controller = player.AddComponent<CharacterSensorController>();
-        // Figura provisional hasta importar el personaje: la "nariz" marca el frente.
-        AddPlaceholder(player.transform, PrimitiveType.Capsule, new Vector3(0f, 1f, 0f), Vector3.one);
-        AddPlaceholder(player.transform, PrimitiveType.Cube, new Vector3(0f, 1.4f, 0.6f),
-            new Vector3(0.3f, 0.3f, 0.5f));
+        if (PersonajeBuilder.IsImported)
+        {
+            controller.animator = PersonajeBuilder.AddCharacter(player.transform);
+        }
+        else
+        {
+            // Figura provisional si falta el paquete: la "nariz" marca el frente.
+            Debug.LogWarning("Falta el personaje (Assets/RFA). Se usa una figura provisional.");
+            AddPlaceholder(player.transform, PrimitiveType.Capsule, new Vector3(0f, 1f, 0f), Vector3.one);
+            AddPlaceholder(player.transform, PrimitiveType.Cube, new Vector3(0f, 1.4f, 0.6f),
+                new Vector3(0.3f, 0.3f, 0.5f));
+        }
 
         var camera = Camera.main;
         camera.transform.rotation = Quaternion.Euler(25f, 0f, 0f);
         var follow = camera.gameObject.AddComponent<FollowCamera>();
         follow.target = player.transform;
+        follow.offset = new Vector3(0f, 3f, -4.5f);
         camera.transform.position = follow.offset;
 
-        controller.animator = null;
         EditorSceneManager.SaveScene(scene, CharacterScene);
     }
 
